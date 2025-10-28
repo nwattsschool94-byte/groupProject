@@ -1,0 +1,30 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+      alt="Profile avatar"
+      class="profile-avatar"
+    />
+
+    <h2>{{ username || 'Your Name' }}</h2>
+    <p class="profile-tagline">Supporting youth mental wellness 💚</p>
+
+    <hr />
+
+    <div class="profile-info">
+      <p><strong>Email:</strong> {{ email || 'example@email.com' }}</p>
+      <p><strong>Location:</strong> {{ location || 'Not specified' }}</p>
+      <p><strong>Joined:</strong> {{ joinedDate || 'N/A' }}</p>
+    </div>
+
+    <button class="edit-btn" (click)="toggleEdit()">
+      {{ isEditing ? 'Save Changes' : 'Edit Profile' }}
+    </button>
+
+    <div *ngIf="isEditing" class="edit-form">
+      <input [(ngModel)]="username" placeholder="Name" />
+      <input [(ngModel)]="email" placeholder="Email" />
+      <input [(ngModel)]="location" placeholder="Location" />
+    </div>
+  </div>
+</div>

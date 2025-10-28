@@ -1,0 +1,103 @@
+/* === Container === */
+:host {
+  display: block;
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 2.5rem;
+  background: linear-gradient(145deg, #ffffff, #f9fbff);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  font-family: "Inter", sans-serif;
+  transition: all 0.3s ease;
+}
+
+:host(:hover) {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* === Title === */
+h2 {
+  text-align: center;
+  font-size: 1.9rem;
+  color: #1a73e8;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+}
+
+/* === Inputs === */
+input {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border: 1px solid #dbe1f0;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+
+input:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 6px rgba(26, 115, 232, 0.25);
+}
+
+/* === Button Group === */
+div.flex {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+/* === Buttons === */
+button {
+  flex: 1;
+  padding: 10px 0;
+  margin: 0 5px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Login (blue) */
+button.bg-blue-500 {
+  background: linear-gradient(135deg, #1a73e8, #155ec0);
+}
+
+button.bg-blue-500:hover {
+  background: linear-gradient(135deg, #155ec0, #134fa3);
+}
+
+/* Register (green) */
+button.bg-green-500 {
+  background: linear-gradient(135deg, #34a853, #2b8744);
+}
+
+button.bg-green-500:hover {
+  background: linear-gradient(135deg, #2b8744, #24763b);
+}
+
+/* === Message Area === */
+p {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+p.success {
+  color: #2e7d32;
+}
+
+p.error {
+  color: #d32f2f;
+}
