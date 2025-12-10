@@ -1,14 +1,28 @@
 <div class="chat-container">
-    <h2>Youth Connect chat</h2>
+  <div class="chat-header">
+    <h2>💬 Support Chat</h2>
+  </div>
 
-    <div class="messages">
-        <div *ngFor="let msg of messages" class="message">
-            <strong>{{ msg.sender }}: </strong>{{msg.text}}
-        </div>
+  <div #messagesContainer class="messages-container">
+    <div *ngFor="let msg of messages" 
+         class="message-bubble"
+         [class.user]="msg.sender === 'You'"
+         [class.support]="msg.sender !== 'You'">
+      <p>{{ msg.text }}</p>
+      <span class="sender">{{ msg.sender }}</span>
     </div>
+  </div>
 
-    <div class="input-box"> 
-        <input [(ngModel)]="userInput" placeholder="Type your message..."/>
-        <button (click)="sendMessage()">Send</button>
-    </div>
+  <div class="input-container">
+    <input
+      type="text"
+      [(ngModel)]="userInput"
+      placeholder="Type your message..."
+      (keyup.enter)="sendMessage()"
+    />
+    <button (click)="sendMessage()">➤</button>
+  </div>
+
+
+
 </div>

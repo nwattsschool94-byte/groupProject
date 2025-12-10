@@ -1,13 +1,26 @@
-<div class="max-w-md mx-auto mt-10 p-6 bg-white shadow-lg rounded-2xl">
-  <h2 class="text-2xl font-bold text-center mb-4">Login or Register</h2>
+<div class="auth-container" @slideInForm>
+  <h2>{{ isRegisterMode ? 'Register' : 'Login' }}</h2>
+
+  <!-- Only show toggle in Register mode -->
+  <div class="role-toggle" *ngIf="isRegisterMode">
+    <button 
+      [class.active]="!isCounselorForm"
+      (click)="isCounselorForm = false">
+      Youth Signup
+    </button>
+
+    <button 
+      [class.active]="isCounselorForm"
+      (click)="isCounselorForm = true">
+      Counselor Signup
+    </button>
+  </div>
 
   <!-- Username -->
   <input
     type="text"
     placeholder="Username"
     [(ngModel)]="username"
-    name="username"
-    class="w-full p-2 border rounded mb-3"
     required
   />
 
@@ -16,31 +29,31 @@
     type="password"
     placeholder="Password"
     [(ngModel)]="password"
-    name="password"
-    class="w-full p-2 border rounded mb-3"
     required
   />
 
-  <!-- Email -->
+  <!-- Email only in Register mode -->
   <input
+    *ngIf="isRegisterMode"
     type="email"
     placeholder="Email"
     [(ngModel)]="email"
-    name="email"
-    class="w-full p-2 border rounded mb-3"
     required
   />
 
-  <!-- Buttons -->
-  <div class="flex justify-between">
-    <button (click)="login()" class="bg-blue-500 text-white px-4 py-2 rounded">
-      Login
-    </button>
-    <button (click)="register()" class="bg-green-500 text-white px-4 py-2 rounded">
-      Register
+  <div class="auth-buttons">
+    <button class="login-btn"
+      (click)="isRegisterMode ? register(isCounselorForm) : login()">
+      {{ isRegisterMode ? 'Register' : 'Login' }}
     </button>
   </div>
 
-  <!-- Message -->
-  <p class="text-center mt-4 text-gray-700">{{ message }}</p>
+  <p class="toggle-inline">
+    {{ isRegisterMode ? 'Already have an account?' : 'Need an account?' }}
+    <button class="inline-btn" (click)="toggleRegister()">
+      {{ isRegisterMode ? 'Login' : 'Register' }}
+    </button>
+  </p>
+
+  <p class="message">{{ message }}</p>
 </div>

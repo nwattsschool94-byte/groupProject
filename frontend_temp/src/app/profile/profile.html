@@ -1,30 +1,85 @@
 <div class="profile-container">
+  <!-- Sidebar/Profile Card -->
   <div class="profile-card">
-    <img
-      src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
-      alt="Profile avatar"
-      class="profile-avatar"
-    />
-
-    <h2>{{ username || 'Your Name' }}</h2>
-    <p class="profile-tagline">Supporting youth mental wellness 💚</p>
-
-    <hr />
-
-    <div class="profile-info">
-      <p><strong>Email:</strong> {{ email || 'example@email.com' }}</p>
-      <p><strong>Location:</strong> {{ location || 'Not specified' }}</p>
-      <p><strong>Joined:</strong> {{ joinedDate || 'N/A' }}</p>
-    </div>
-
-    <button class="edit-btn" (click)="toggleEdit()">
+    <img src="https://via.placeholder.com/120" alt="Profile Picture" class="profile-pic">
+    <h2>{{ username }}</h2>
+    <p class="email">{{ email }}</p>
+    <p class="location">{{ location }}</p>
+    <p class="joined">Joined: {{ joinedDate }}</p>
+    
+    <button (click)="toggleEdit()">
       {{ isEditing ? 'Save Changes' : 'Edit Profile' }}
     </button>
 
-    <div *ngIf="isEditing" class="edit-form">
-      <input [(ngModel)]="username" placeholder="Name" />
-      <input [(ngModel)]="email" placeholder="Email" />
-      <input [(ngModel)]="location" placeholder="Location" />
+  <div class="button-row">
+    <button class="video-chat" *ngIf="isLoggedIn" (click)="goToVideoChat()">🎥 Video Chat</button>
+      <button (click)="openCounselorChat()" class="btn btn-primary"> Contact My Counselor</button>
+  </div>
+  
+<div class="friends-section">
+  <h3>Friends</h3>
+  <ng-container *ngIf="isLoggedIn">
+      <ul>
+
+<button class="modern-btn" (click)="showFriends = !showFriends">
+  {{ showFriends ? "Hide Friends" : "Show Friends" }}
+</button>
+
+  </ul>
+  </ng-container>
+
+<div *ngIf="showFriends" class="friends-list">
+  <h3>Your Friends</h3>
+
+  <div *ngIf="friends.length === 0" class="empty-friends">
+    <p>You have no friends added yet.</p>
+  </div>
+
+  <ul class="friend-items">
+    <li *ngFor="let friend of friends" class="friend-row">
+      <span class="friend-name">{{ friend }}</span>
+
+  <div class="friend-actions">
+    <button class="chat-friend-btn" (click)="chatWithFriend(friend)">
+      💬 Chat
+    </button>
+
+    <button class="remove-btn" (click)="removeFriend(friend)">
+      🗑️
+    </button>
+  </div>
+    </li>
+  </ul>
+</div>
+
+
+<div class="add-friend">
+  <input type="text" [(ngModel)]="newFriendUsername" placeholder="Friend's username">
+  <button (click)="addFriend()">Add Friend</button>
+</div>
+
+
+  <p class="message">{{ friendMessage }}</p>
+</div>
+
+
+  </div>
+
+  <!-- Feed Section -->
+  <div class="feed">
+    <h2>News Feed</h2>
+
+    <!-- Post Box -->
+    <div class="create-post">
+      <textarea [(ngModel)]="newPost" placeholder="What's on your mind, {{ username }}?"></textarea>
+      <button (click)="addPost()">Post</button>
+    </div>
+
+    <!-- Posts -->
+    <div class="post" *ngFor="let post of posts">
+      <h3>{{ username }}</h3>
+      <p>{{ post }}</p>
+      <span class="timestamp">Just now</span>
     </div>
   </div>
 </div>

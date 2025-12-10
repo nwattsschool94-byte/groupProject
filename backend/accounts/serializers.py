@@ -9,7 +9,12 @@ class UserSerializer(serializers.ModelSerializer):
 
 class ProfileSerializer(serializers.ModelSerializer):
     user = UserSerializer(read_only=True)
+    friends = serializers.SerializerMethodField()
 
     class Meta:
         model = Profile
-        fields = ['user', 'age', 'bio', 'phone', 'emergency_contact']
+        fields = ['user', 'age', 'bio', 'phone', 'emergency_contact', 'friends']
+
+    def get_friends(self, obj):
+        # Return a list of usernames instead of IDs
+        return [friend.user.username for friend in obj.friends.all()]

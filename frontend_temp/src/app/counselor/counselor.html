@@ -1,0 +1,24 @@
+<div class="dashboard-container">
+  <h1>Counselor Dashboard</h1>
+
+  <h2>Welcome, {{ counselorName }}</h2>
+  <p>You are currently assigned to <strong>{{ numClients }}</strong> clients.</p>
+
+  <div class="client-list" *ngIf="clients.length > 0">
+    <h3>Your Clients</h3>
+
+    <ul>
+      <li *ngFor="let client of clients">
+        {{ client }}
+
+        <button class="chat-btn">
+          Chat
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <p *ngIf="clients.length === 0">
+    You have no assigned clients yet.
+  </p>
+</div>

@@ -1,60 +1,94 @@
 <!-- Navbar -->
 <nav class="navbar">
-  <span class="brand">YouthConnect</span>
-  <div class="nav-buttons">
-    <button [class.active]="currentPage === 'home'" (click)="showHome()">Home</button>
-    <button [class.active]="currentPage === 'chat'" (click)="goToChat()">Chat</button>
-    <button [class.active]="currentPage === 'video'" (click)="goToVideo()">Video Chat</button>
-    <button [class.active]="currentPage === 'profile'" (click)="goToProfile()">Profile</button>
-    <button [class.active]="currentPage === 'auth'" (click)="showAuth()">Register / Login</button>
-  </div>
+  <span class="brand" (click)="showHome()">YouthConnect</span>
+
+    <button 
+    *ngIf="currentPage === 'profile' && isLoggedIn"
+    class="logout-btn"
+    (click)="logout()">
+    Logout
+  </button>
 </nav>
 
-<!-- Home Section -->
-<div *ngIf="currentPage === 'home'" class="home-container">
-  <section class="hero">
-    <h1>Welcome to <span>YouthConnect</span></h1>
-    <p>Your safe, supportive, and confidential space for mental health and youth empowerment.</p>
-    <button class="cta-button" (click)="goToChat()">Start a Chat</button>
-  </section>
+<!-- Home Section: Full-page hero image -->
+<div *ngIf="currentPage === 'home'" class="hero-image">
+  <div class="overlay">
 
-  <section class="cards">
-    <div class="card" (click)="openHelp('counseling')">
-      <img src="https://cdn-icons-png.flaticon.com/512/3870/3870822.png" alt="Counseling">
-      <h2>Counseling</h2>
-      <p>Find someone to talk to — professionals who listen and help.</p>
-    </div>
+    <!-- First Question -->
+<div *ngIf="questionStep === 1" [@slideIn] class="question-card glass-card">
+  <h2 class="question-title">How are you feeling today?</h2>
 
-    <div class="card" (click)="openHelp('hotline')">
-      <img src="https://cdn-icons-png.flaticon.com/512/5973/5973800.png" alt="Hotline">
-      <h2>Hotlines</h2>
-      <p>Connect instantly with trusted support lines available 24/7.</p>
+  <div class="emoji-grid">
+    <div
+      class="emoji-option"
+      *ngFor="let mood of moods"
+      [class.selected]="selectedMood === mood.label"
+      (click)="selectedMood = mood.label"
+    >
+      <span class="emoji">{{ mood.emoji }}</span>
+      <span class="emoji-label">{{ mood.label }}</span>
     </div>
+  </div>
 
-    <div class="card" (click)="openHelp('online-resources')">
-      <img src="https://cdn-icons-png.flaticon.com/512/3649/3649464.png" alt="Resources">
-      <h2>Online Resources</h2>
-      <p>Access articles, coping strategies, and mental health tips online.</p>
+  <button class="next-btn" (click)="submitMood()" [disabled]="!selectedMood">
+    Next →
+  </button>
+</div>
+    <!-- Second Question -->
+<div *ngIf="questionStep === 2 && !showRegister" [@slideIn] class="question-card glass-card">
+  <h2 class="question-title">What are you looking for?</h2>
+
+  <div class="emoji-grid">
+    <div
+      class="emoji-option"
+      *ngFor="let goal of goals"
+      [class.selected]="selectedGoal === goal.label"
+      (click)="selectedGoal = goal.label"
+    >
+      <span class="emoji">{{ goal.icon }}</span>
+      <span class="emoji-label">{{ goal.label }}</span>
     </div>
-  </section>
+  </div>
+
+  <button class="next-btn" (click)="submitGoal()" [disabled]="!selectedGoal">
+    Next →
+  </button>
 </div>
 
+    <!-- Register Form -->
+    <div *ngIf="showRegister" @slideIn class="auth-wrapper">
+      <app-auth
+      [(username)]="username"
+      [(email)]="email"
+      [(password)]="password"
+      [(message)]="message"
+      (closeForm)="showRegister = false"
+      (loginSuccess)="onLoginSuccess($event)">
+      </app-auth>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="currentPage === 'counselor'">
+  <app-counselor></app-counselor>
+</div>
+
+
+<!-- Profile -->
 <div *ngIf="currentPage === 'profile'">
-  <app-profile></app-profile>
+  <app-profile 
+    (goVideo)="currentPage='video'"
+    (goChat)="goToChat()">
+  </app-profile>
 </div>
 
-<!-- Chat Section -->
 <div *ngIf="currentPage === 'chat'">
   <app-chat></app-chat>
 </div>
 
-<!-- Video Chat Section -->
+<!-- Video Chat -->
 <div *ngIf="currentPage === 'video'">
   <app-video-chat></app-video-chat>
 </div>
 
-<!-- Auth Section -->
-<div *ngIf="currentPage === 'auth'">
-  <app-auth></app-auth>
-</div>
 

@@ -15,7 +15,8 @@ register(user: { username: string; email: string; password: string }): Observabl
 }
 
   login(username: string, password: string): Observable<any> {
-    return this.http.post(this.apiUrl + 'login/', { username, password }).pipe(
+    return this.http.post('http://127.0.0.1:8000/api/accounts/login_user/',
+    { username, password }).pipe(
       tap((response: any) => {
         localStorage.setItem('token', response.token);
         localStorage.setItem('username', response.username);
@@ -35,4 +36,44 @@ register(user: { username: string; email: string; password: string }): Observabl
   getToken(): string | null {
     return localStorage.getItem('token');
   }
+
+  getProfile(): Observable<any> {
+    return this.http.get(this.apiUrl + 'accounts/profile/', {
+      headers: { Authorization: `Token ${localStorage.getItem('token')}` }
+  });
+}
+
+
+// auth.service.ts
+addFriend(friendUsername: string): Observable<any> {
+  return this.http.post(`${this.apiUrl}accounts/add_friend/`, 
+    { username: friendUsername }, 
+    { headers: { Authorization: `Token ${localStorage.getItem('token')}` } }
+  );
+}
+
+removeFriend(friendUsername: string): Observable<any> {
+  return this.http.post(`${this.apiUrl}accounts/remove_friend/`, 
+    { username: friendUsername }, 
+    { headers: { Authorization: `Token ${localStorage.getItem('token')}` } }
+  );
+}
+
+getCounselorDashboard() {
+  return this.http.get(
+    this.apiUrl + "accounts/counselor/dashboard/",
+    { headers: { Authorization: `Token ${localStorage.getItem('token')}` } }
+  );
+}
+
+connectToCounselor() {
+  return this.http.post(
+    this.apiUrl + "accounts/connect_counselor/",
+    {},
+    { headers: { Authorization: `Token ${localStorage.getItem('token')}` } }
+  );
+}
+
+
+
 }

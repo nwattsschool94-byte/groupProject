@@ -1,103 +1,102 @@
-/* === Container === */
-:host {
-  display: block;
-  max-width: 420px;
-  margin: 80px auto;
-  padding: 2.5rem;
-  background: linear-gradient(145deg, #ffffff, #f9fbff);
-  border-radius: 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  font-family: "Inter", sans-serif;
-  transition: all 0.3s ease;
-}
-
-:host(:hover) {
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
-}
-
-/* === Title === */
-h2 {
-  text-align: center;
-  font-size: 1.9rem;
-  color: #1a73e8;
-  font-weight: 700;
-  margin-bottom: 1.2rem;
-}
-
-/* === Inputs === */
-input {
-  display: block;
+.auth-container {
   width: 100%;
-  padding: 12px 14px;
-  margin-bottom: 16px;
-  border: 1px solid #dbe1f0;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.15); /* transparent glass look */
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.auth-container h2 {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
   border-radius: 10px;
-  font-size: 1rem;
-  transition: all 0.2s ease;
-  background: #fff;
-}
-
-input:focus {
+  border: none;
   outline: none;
-  border-color: #1a73e8;
-  box-shadow: 0 0 6px rgba(26, 115, 232, 0.25);
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
 }
 
-/* === Button Group === */
-div.flex {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 1rem;
+.auth-buttons {
+  margin-top: 10px;
 }
 
-/* === Buttons === */
-button {
-  flex: 1;
-  padding: 10px 0;
-  margin: 0 5px;
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: #007bff;
+  color: white;
   border: none;
   border-radius: 10px;
-  font-weight: 600;
-  color: #fff;
-  cursor: pointer;
   font-size: 1rem;
-  transition: all 0.2s ease;
+  cursor: pointer;
+  transition: 0.3s ease;
 }
 
-button:active {
-  transform: scale(0.98);
+.login-btn:hover {
+  background: #005fcc;
 }
 
-/* Login (blue) */
-button.bg-blue-500 {
-  background: linear-gradient(135deg, #1a73e8, #155ec0);
-}
-
-button.bg-blue-500:hover {
-  background: linear-gradient(135deg, #155ec0, #134fa3);
-}
-
-/* Register (green) */
-button.bg-green-500 {
-  background: linear-gradient(135deg, #34a853, #2b8744);
-}
-
-button.bg-green-500:hover {
-  background: linear-gradient(135deg, #2b8744, #24763b);
-}
-
-/* === Message Area === */
-p {
-  text-align: center;
-  margin-top: 1.5rem;
+.message {
+  margin-top: 10px;
+  color: #fff;
   font-size: 0.95rem;
-  color: #555;
 }
 
-p.success {
-  color: #2e7d32;
+.toggle-inline {
+  margin-top: 10px;
+  color: #fff;
+  font-size: 0.95rem;
 }
 
-p.error {
-  color: #d32f2f;
+.inline-btn {
+  background: transparent;
+  border: none;
+  color: #00bfff; /* accent color */
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 5px;
+  padding: 0;
+}
+
+.inline-btn:hover {
+  text-decoration: underline;
+}
+
+.role-toggle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.role-toggle button {
+  padding: 10px 18px;
+  border-radius: 25px;
+  border: 1px solid #d1d5db;
+  background: #f3f4f6;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+}
+
+.role-toggle button.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+.role-toggle button:hover {
+  background: #e5e7eb;
 }
